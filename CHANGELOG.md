@@ -4,10 +4,31 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-11-25
+
+### Bug Fixes
+
+- For SQLite, the Data Catalog's **Describe** action now inserts a query that runs, and **Show DDL** shows the right DDL for tables and views in an attached database.
+- For DuckDB, a bare `.open` in an init script no longer fails when the main database is in-memory ([#1207](https://github.com/tconbeer/harlequin/issues/1207)).
+- For DuckDB, more column types (such as `ENUM`, `JSON` and `UNION`) now have a type label instead of `?`, and `ARRAY` columns are labeled as lists ([#1207](https://github.com/tconbeer/harlequin/issues/1207)).
+- For DuckDB, nanosecond values like `TIMESTAMP_NS` no longer crash the Results Viewer; they show to the microsecond, and infinite timestamps show as ∞ ([#1207](https://github.com/tconbeer/harlequin/issues/1207)).
+- For DuckDB, `BIGNUM` (formerly `VARINT`) values now show as integers instead of raw bytes in the Results Viewer ([#1214](https://github.com/tconbeer/harlequin/issues/1214)).
+- With duckdb 2.0, `VARIANT` values now show as the values they hold instead of raw bytes in the Results Viewer.
+- Secrets that contain an escaped quote (`\'` in a connection string, `''` in SQL) are now masked whole instead of leaking the part after the quote ([#1236](https://github.com/tconbeer/harlequin/issues/1236)).
+- For DuckDB, an init script that contains comments no longer fails to connect ([#1244](https://github.com/tconbeer/harlequin/issues/1244)).
+
+## [2.17.0] - 2026-10-26
+
 ### Features
 
 - Closing a query buffer now keeps its text for later; press `ctrl+shift+t` to reopen the last one, or choose **Closed Buffers** from the command palette. To delete a buffer permanently, empty its text and close it.
 - Press `ctrl+g` in the Results Viewer to jump to a column by name, with fuzzy matching, while keeping the current row. The command palette also offers **Jump to Column**.
+
+### Bug Fixes
+
+- Running selected text or showing a table's DDL no longer crashes with duckdb 2.0 installed ([#1204](https://github.com/tconbeer/harlequin/issues/1204)).
+- With duckdb 2.0, statements like `create table` and `set` no longer open an empty result tab or make `hsql` print a `Count` or `Success` table, and running a query while another is still running replaces it instead of raising an error.
+- Exporting to ORC no longer fails on a column that holds only `NULL`.
 
 ## [2.16.2] - 2026-10-18
 
@@ -1166,7 +1187,9 @@ All notable changes to this project will be documented in this file.
 
 - Use the DuckDB CLI.
 
-[unreleased]: https://github.com/tconbeer/harlequin/compare/2.16.2...HEAD
+[unreleased]: https://github.com/tconbeer/harlequin/compare/2.18.0...HEAD
+[2.18.0]: https://github.com/tconbeer/harlequin/compare/2.17.0...2.18.0
+[2.17.0]: https://github.com/tconbeer/harlequin/compare/2.16.2...2.17.0
 [2.16.2]: https://github.com/tconbeer/harlequin/compare/2.16.1...2.16.2
 [2.16.1]: https://github.com/tconbeer/harlequin/compare/2.16.0...2.16.1
 [2.16.0]: https://github.com/tconbeer/harlequin/compare/2.15.0...2.16.0
